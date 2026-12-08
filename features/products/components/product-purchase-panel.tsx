@@ -133,10 +133,10 @@ export function ProductPurchasePanel({
                 </Button>
             </div>
 
-            <dl className="grid grid-cols-2 gap-3 rounded-lg border bg-muted/20 p-4 text-xs">
+            <dl className="grid grid-cols-2 gap-3 rounded-lg border bg-muted/20 p-4 text-lg ">
                 <div>
                     <dt className="text-muted-foreground">Shipping</dt>
-                    <dd className="mt-0.5 font-medium">{product.shippingInformation}</dd>
+                    <dd className="mt-0.5 font-medium ">{product.shippingInformation}</dd>
                 </div>
                 <div>
                     <dt className="text-muted-foreground">Warranty</dt>

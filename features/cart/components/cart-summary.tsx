@@ -1,7 +1,8 @@
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
+import { Button,buttonVariants } from "@/components/ui/button";
 import type { Cart } from "../types";
-
+import Link from "next/link";
+import {cn} from "@/lib/utils"
 interface CartSummaryProps {
     cart: Cart;
     isSyncing: boolean;
@@ -36,12 +37,15 @@ export function CartSummary({ cart, isSyncing }: CartSummaryProps) {
                 </div>
             </CardContent>
             <CardFooter className="flex flex-col gap-2">
-                <Button type="button" className="w-full" disabled={isSyncing}>
-                    {isSyncing ? "Syncing cart..." : "Proceed to checkout"}
-                </Button>
-                <p className="text-center text-xs text-muted-foreground">
-                    Powered by DummyJSON simulated cart API
-                </p>
+                {isSyncing ? (
+                    <Button type="button" className="w-full" disabled>
+                        Syncing cart...
+                    </Button>
+                ):(
+                    <Link href="/checkout" className={cn(buttonVariants(),"w-full")}>
+                        Procced to checkout
+                    </Link>
+                )}
             </CardFooter>
         </Card>
     );

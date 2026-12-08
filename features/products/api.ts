@@ -6,6 +6,7 @@ import type{
     ProductQueryParams,
     ProductsResponse
 } from "./types";
+import {cacheLife, cacheTag} from "next/cache";
 
 export const DEFAULT_PAGE_SIZE = 12;
 
@@ -59,6 +60,9 @@ export async function getProductById(id:string|number): Promise<Product|null>{
 }
 
 export async function getCategories():Promise<Category[]>{
+    "use cache";
+    cacheLife("hours");
+    cacheTag("categories");
     return apiClient.get<Category[]>("/products/categories",{
         next:{revalidate:3600},
     });
