@@ -86,8 +86,10 @@ export function ProductFilters({
                 <Select
                     value={currentQuery.category ?? "all"}
                     onValueChange={handleCategoryChange}
+
                 >
-                    <SelectTrigger className="w-[180px]">
+                    <SelectTrigger className="w-[180px]"
+                    aria-label="Filter by category">
                         <SelectValue placeholder="Category" />
                     </SelectTrigger>
                     <SelectContent>
@@ -101,7 +103,8 @@ export function ProductFilters({
                 </Select>
 
                 <Select value={sortValue} onValueChange={handleSortChange}>
-                    <SelectTrigger className="w-[180px]">
+                    <SelectTrigger className="w-[180px]"
+                    aria-label="Sort products">
                         <SelectValue placeholder="Sort by" />
                     </SelectTrigger>
                     <SelectContent>

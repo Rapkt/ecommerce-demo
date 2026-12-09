@@ -7,6 +7,40 @@ import { parseProductSearchParams } from "@/features/products/utils/search-param
 import { ProductFilters } from "@/features/products/components/product-filters";
 import { ProductGrid } from "@/features/products/components/product-grid";
 import { ProductPagination } from "@/features/products/components/product-pagination";
+import {Metadata} from "next";
+
+interface ProductPageProps {
+    searchParams:Promise<{
+        category?:string;
+        q?:string;
+        sortBy?:string;
+        order?:string;
+        page?:string;
+    }>;
+}
+export async function generateMetadata({
+    searchParams}:ProductPageProps): Promise<Metadata> {
+    const {category,q}= await searchParams;
+
+    const canonical = category ? `/products?category=${encodeURIComponent(category)}`:
+    "/products";
+
+    const title = q
+        ? `Search: "${q}"`
+        : category ? `${category.charAt(0).toUpperCase() + category.slice(1)} `
+            : "All Products";
+
+    return {
+        title,
+        description:category
+        ? `Shop ${category} products with fast shipping.`
+            :"Explore our complete product catalog.",
+        alternates:{
+            canonical,
+        },
+        ...(q ? {robots: {index:false,follow:true}} : {}),
+    };
+}
 
 export default async function ProductsPage({
                                                searchParams,

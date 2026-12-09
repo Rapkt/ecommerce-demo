@@ -43,7 +43,7 @@ export function CartSummary({ cart, isSyncing }: CartSummaryProps) {
                     </Button>
                 ):(
                     <Link href="/checkout" className={cn(buttonVariants(),"w-full")}>
-                        Procced to checkout
+                        Proceed to checkout
                     </Link>
                 )}
             </CardFooter>

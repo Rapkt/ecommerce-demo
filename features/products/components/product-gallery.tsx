@@ -25,9 +25,9 @@ export function ProductGallery({
                     src={selectedImage}
                     alt={title}
                     fill
-                    priority
                     sizes="(max-width: 768px) 100vw, 50vw"
                     className="object-contain p-6"
+                    preload
                 />
             </div>
 
@@ -53,8 +53,9 @@ export function ProductGallery({
                                     src={src}
                                     alt={`${title} thumbnail ${index + 1}`}
                                     fill
-                                    sizes="80px"
+                                    sizes="(max-width: 768px) 100vw, 50vw"
                                     className="object-contain p-1.5"
+                                    preload
                                 />
                             </button>
                         );

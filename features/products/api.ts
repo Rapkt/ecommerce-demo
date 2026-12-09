@@ -1,5 +1,5 @@
 import {apiClient,ApiError} from "@/lib/api-client";
-
+import {cache} from "react";
 import type{
     Category,
     Product,
@@ -45,7 +45,7 @@ export async function getProducts(
     });
 }
 
-export async function getProductById(id:string|number): Promise<Product|null>{
+export const getProductById = cache(async (id:string) => {
     try{
         return await apiClient.get<Product>(`/products/${encodeURIComponent(String(id))}`,{
             next:{revalidate:60},
@@ -57,7 +57,7 @@ export async function getProductById(id:string|number): Promise<Product|null>{
         }
         throw error;
     }
-}
+});
 
 export async function getCategories():Promise<Category[]>{
     "use cache";

@@ -4,7 +4,7 @@ import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge";
 import type { Product } from "../types";
 
-export function ProductCard({product}:{product:Product}) {
+export function ProductCard({product,isPriority,isAboveFold}:{product:Product,isPriority:boolean,isAboveFold:boolean}) {
     return (
         <Link href={`/products/${product.id}`} className="group block h-full">
             <Card className="flex h-full flex-col overflow-hidden transition-shadow group-hover:shadow-md">
@@ -13,8 +13,11 @@ export function ProductCard({product}:{product:Product}) {
                         src={product.thumbnail}
                         alt={product.title}
                         fill
-                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"
+                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                         className="object-contain p-4 transition-transform group-hover:scale-105"
+                        preload = {isPriority}
+                        fetchPriority={isPriority? "high" : undefined}
+                        loading={isAboveFold? "eager" : "lazy"}
                     />
                 </CardHeader>
                 <CardContent className="flex flex-1 flex-col gap-2 p-4">

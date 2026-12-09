@@ -28,6 +28,7 @@ export function CartItemRow({
                     fill
                     sizes="80px"
                     className="object-contain p-2"
+                    preload
                 />
             </Link>
 

@@ -9,35 +9,85 @@ import { ProductPurchasePanel } from "@/features/products/components/product-pur
 import type {Metadata} from "next";
 
 
-export async function generateMetadata({
-                                           params,
-                                       }: PageProps<"/products/[id]">): Promise<Metadata> {
+
+
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+
+export async function generateMetadata({params,}:PageProps<"/products/[id]">): Promise<Metadata> {
     const { id } = await params;
-    const product = await getProductById(id);
+    const product = await getProductById(id).catch(() => null);
 
     if (!product) {
         return { title: "Product Not Found" };
     }
 
     return {
-        title: `${product.title} | Storefront`,
+        title: product.title,
         description: product.description,
+        alternates:{
+            canonical:`/products/${product.id}`,
+        },
+        openGraph:{
+            title:product.title,
+            description:product.description,
+            url:`/products/${product.id}`,
+            images: product.thumbnail
+            ? [{url:product.thumbnail,alt:product.title}]
+            :[],
+        },
     };
 }
 export default async function ProductDetailPage({
                                                     params,
                                                 }: PageProps<"/products/[id]">) {
     const { id } = await params;
-    const product = await getProductById(id);
+    const product = await getProductById(id).catch(() => null);
 
     if (!product) {
         notFound();
     }
-
+    const productJsonLd = {
+        "@context":"https://schema.org",
+        "@type": "Product",
+        name:product.title,
+        image:product.images?.length ? product.images : [product.thumbnail],
+        description:product.description,
+        sku:product.sku ?? String(product.id),
+        ...(product.brand
+                ? {brand:{"@type":"Brand",name:product.brand}}
+                :{}
+        ),
+        offers:{
+            "@type": "Offer",
+            url:`${SITE_URL}/products/${product.id}`,
+            priceCurrency:"USD",
+            price:product.price,
+            availability:
+                product.stock > 0
+                    ? "https://schema.org/InStock"
+                    :"https://schema.org/OutOfStock",
+        },
+        ...(product.rating
+        ? {
+            aggregateRating:{
+                "@type": "AggregateRating",
+                ratingValue:product.rating,
+                reviewCount:product.reviews?.length || 1,
+            },
+                }
+                :{}),
+    };
     const variants = getProductVariants(product);
 
     return (
         <main className="mx-auto flex max-w-6xl flex-col gap-10 px-4 py-8">
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{
+                    __html: JSON.stringify(productJsonLd).replace(/</g,"\\u003c"),
+                }}
+            />
+
             <div>
                 <Link
                     href="/products"
